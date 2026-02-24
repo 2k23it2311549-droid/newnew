@@ -10,15 +10,15 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
       - name: Install AI service deps
-        working-directory: neurolens-main/ai-service
+        working-directory: ai-service
         run: |
           python -m venv venv
           source venv/bin/activate
           pip install -r requirements.txt
       - name: Run AI service tests
-        working-directory: neurolens-main/ai-service
+        working-directory: ai-service
         run: |
           source venv/bin/activate
           pytest tests
@@ -30,12 +30,12 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '18'
+          node-version: "18"
       - name: Install frontend deps
         run: |
-          cd neurolens-main/frontend
+          cd frontend
           npm ci
       - name: Frontend build (if present)
         run: |
-          cd neurolens-main/frontend
+          cd frontend
           npm run build --if-present
